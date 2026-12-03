@@ -1,11 +1,10 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const smallScreen = window.matchMedia('(max-width: 760px), (max-height: 700px)');
   const roots = [...document.querySelectorAll('[data-stacking-cards]')];
   if (!roots.length) return;
 
   const update = () => {
-    const disabled = reduceMotion.matches || smallScreen.matches;
+    const disabled = reduceMotion.matches;
     roots.forEach((root) => {
       const cards = [...root.querySelectorAll('[data-stacking-card]')];
       cards.forEach((card, index) => {
@@ -38,6 +37,5 @@
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate);
   reduceMotion.addEventListener?.('change', scheduleUpdate);
-  smallScreen.addEventListener?.('change', scheduleUpdate);
   update();
 })();

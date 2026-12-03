@@ -301,17 +301,18 @@ body #cappeyHeader.scrolled { border-bottom: 0 !important; box-shadow: none !imp
   background: #FFF;
   box-shadow: 0 1.5rem 4rem rgba(25,30,40,.08);
 }
+.av-product-card:not(.av-elevator-product-card) { height: clamp(30rem,70vh,42rem); min-height: 0; }
 .av-product-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.5rem,4vw,4rem); }
 .av-product-index { color: #2547A0; font-size: .75rem; font-weight: 700; letter-spacing: .13em; }
 .av-product-copy h3 { margin: 1.1rem 0 .8rem; font: 400 clamp(1.8rem,3.2vw,3.2rem)/1.05 var(--font-headings); }
 .av-product-copy p { max-width: 42ch; margin: 0; color: #555; line-height: 1.7; }
 .av-product-brands { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
 .av-product-brands span { padding: .45rem .7rem; border: 1px solid rgba(33,32,32,.18); color: #2547A0; font-size: .78rem; }
-.av-product-image { min-height: 100%; overflow: hidden; background: #D6D5D3; }
+.av-product-image { height: 100%; min-height: 0; overflow: hidden; background: #D6D5D3; }
 .av-product-image img { display: block; width: 100%; height: 100%; min-height: inherit; object-fit: cover; }
 
 /* Fourth showcase item: Cappey AV and Jas Connect elevator solutions. */
-.av-elevator-product-card { grid-template-columns: minmax(18rem,.85fr) minmax(0,1.75fr); gap: clamp(.65rem,1.3vw,1.25rem); padding: clamp(.65rem,1.3vw,1.25rem); border-radius: 1.5rem; }
+.av-elevator-product-card { height: auto; min-height: 0; grid-template-columns: minmax(18rem,.85fr) minmax(0,1.75fr); gap: clamp(.65rem,1.3vw,1.25rem); padding: clamp(.65rem,1.3vw,1.25rem); border-radius: 1.5rem; }
 .av-elevator-intro { padding: clamp(1rem,2.5vw,2.6rem); }
 .av-elevator-intro h3 { max-width: 9ch; font-size: clamp(2.1rem,4.1vw,4.15rem); }
 .av-elevator-intro p { max-width: 34ch; font: 400 clamp(1rem,1.35vw,1.25rem)/1.45 var(--font-headings); }
@@ -371,7 +372,8 @@ body #cappeyHeader.scrolled { border-bottom: 0 !important; box-shadow: none !imp
   .product-showcase-heading { display: block; }
   .product-showcase-heading .section-subtitle { margin-top: 1rem; }
   .av-product-stack { display: block; }
-  .av-product-card { position: relative; top: auto; min-height: 0; grid-template-columns: 1fr; margin-bottom: 1rem; transform: none !important; }
+  .av-product-card { position: sticky; top: calc(var(--header-height, 5rem) + .5rem); height: auto; min-height: 0; grid-template-columns: 1fr; margin-bottom: 1rem; }
+  .av-product-card:not(.av-elevator-product-card) { height: auto; }
   .av-product-image { grid-row: 1; height: clamp(14rem,60vw,24rem); }
   .av-product-copy { padding: 1.5rem; }
   .av-elevator-product-card { grid-template-columns: minmax(0,1fr); gap: .25rem; padding: .75rem; }
@@ -455,27 +457,27 @@ body #cappeyHeader.scrolled { border-bottom: 0 !important; box-shadow: none !imp
 .represented-brand-logo.brand-logo-panasonic img { display: block; width: 100%; max-width: 12rem; max-height: 4.5rem; object-fit: contain; }
 .represented-brand-logo.brand-logo-jas img { display: block; max-width: 100%; width: 9rem; max-height: 4.5rem; object-fit: contain; }
 
-/* About page layout based on the supplied reference */
-.about-page .about-showcase { position: relative; display: flex; min-height: 100svh; align-items: center; overflow: hidden; padding: calc(var(--header-height) + clamp(2.5rem, 7vw, 6rem)) clamp(1.25rem, 4vw, 4rem) clamp(3rem, 7vw, 6rem); background: #f3f6ff; }
-.about-page .about-showcase-image { position: absolute; inset: 0 0 auto; height: min(62svh, 740px); background: linear-gradient(90deg, rgba(246,248,255,.98) 0%, rgba(246,248,255,.94) 40%, rgba(246,248,255,.48) 68%, rgba(246,248,255,.04) 100%), linear-gradient(0deg, #f3f6ff 0%, rgba(243,246,255,0) 55%), url('../assets/images/supplied/cappey-auditorium.jpg') center 44% / cover no-repeat; }
-.about-page .about-showcase-content { position: relative; z-index: 1; width: min(100%, 1500px); margin: 0 auto; }
-.about-page .about-showcase-heading { max-width: 900px; margin: 0 0 clamp(2rem, 4vw, 3.5rem); }
-.about-page .about-showcase-heading .section-tag { margin: 0 0 1rem; color: #8e1118; }
-.about-page .about-showcase-heading h1 { margin: 0 0 1.25rem; color: #101d3b; font: 700 clamp(3rem, 6.2vw, 6rem)/.99 var(--font-headings); letter-spacing: -.04em; }
-.about-page .about-showcase-heading h1 em { color: #bd1720; font-style: normal; }
-.about-page .about-showcase-lede { max-width: 58rem; margin: 0; color: #17223c; font: 400 clamp(1.05rem, 1.7vw, 1.45rem)/1.45 var(--font-body); }
-.about-page .about-showcase-rule { display: block; width: 7.25rem; height: .25rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); border-radius: 99px; background: #bf1720; }
-.about-page .about-showcase-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
-.about-page .about-showcase-cards article { position: relative; min-height: 17rem; padding: clamp(1.5rem, 2.5vw, 2.5rem); border: 1px solid rgba(24,40,76,.08); border-radius: 1.5rem; background: rgba(255,255,255,.88); box-shadow: 0 1rem 2.8rem rgba(25,45,90,.12); }
-.about-page .about-showcase-cards article::after { position: absolute; bottom: 0; left: 1rem; width: 8rem; height: .4rem; border-radius: 99px 99px 0 0; background: #bf1720; content: ''; }
-.about-page .about-card-index { color: #8592b0; font: 700 1.5rem/1 var(--font-body); }
-.about-page .about-showcase-cards h2 { margin: 1rem 0 .75rem; color: #101d3b; font: 700 clamp(1.55rem, 2.4vw, 2.35rem)/1.08 var(--font-headings); letter-spacing: -.025em; }
-.about-page .about-showcase-cards p { max-width: 38ch; margin: 0; color: #27334c; font: 400 clamp(.95rem, 1.2vw, 1.1rem)/1.55 var(--font-body); }
+/* About showcase on the home page */
+.home-page .about-showcase { position: relative; display: flex; min-height: 100svh; align-items: center; overflow: hidden; scroll-margin-top: var(--header-height); padding: calc(var(--header-height) + clamp(2.5rem, 7vw, 6rem)) clamp(1.25rem, 4vw, 4rem) clamp(3rem, 7vw, 6rem); background: #f3f6ff; }
+.home-page .about-showcase-image { position: absolute; inset: 0 0 auto; height: min(62svh, 740px); background: linear-gradient(90deg, rgba(246,248,255,.98) 0%, rgba(246,248,255,.94) 40%, rgba(246,248,255,.48) 68%, rgba(246,248,255,.04) 100%), linear-gradient(0deg, #f3f6ff 0%, rgba(243,246,255,0) 55%), url('../assets/images/supplied/cappey-auditorium.jpg') center 44% / cover no-repeat; }
+.home-page .about-showcase-content { position: relative; z-index: 1; width: min(100%, 1500px); margin: 0 auto; }
+.home-page .about-showcase-heading { max-width: 900px; margin: 0 0 clamp(2rem, 4vw, 3.5rem); }
+.home-page .about-showcase-heading .section-tag { margin: 0 0 1rem; color: #8e1118; }
+.home-page .about-showcase-heading h2 { margin: 0 0 1.25rem; color: #101d3b; font: 700 clamp(3rem, 6.2vw, 6rem)/.99 var(--font-headings); letter-spacing: -.04em; }
+.home-page .about-showcase-heading h2 em { color: #bd1720; font-style: normal; }
+.home-page .about-showcase-lede { max-width: 58rem; margin: 0; color: #17223c; font: 400 clamp(1.05rem, 1.7vw, 1.45rem)/1.45 var(--font-body); }
+.home-page .about-showcase-rule { display: block; width: 7.25rem; height: .25rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); border-radius: 99px; background: #bf1720; }
+.home-page .about-showcase-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+.home-page .about-showcase-cards article { position: relative; min-height: 17rem; padding: clamp(1.5rem, 2.5vw, 2.5rem); border: 1px solid rgba(24,40,76,.08); border-radius: 1.5rem; background: rgba(255,255,255,.88); box-shadow: 0 1rem 2.8rem rgba(25,45,90,.12); }
+.home-page .about-showcase-cards article::after { position: absolute; bottom: 0; left: 1rem; width: 8rem; height: .4rem; border-radius: 99px 99px 0 0; background: #bf1720; content: ''; }
+.home-page .about-card-index { color: #8592b0; font: 700 1.5rem/1 var(--font-body); }
+.home-page .about-showcase-cards h3 { margin: 1rem 0 .75rem; color: #101d3b; font: 700 clamp(1.55rem, 2.4vw, 2.35rem)/1.08 var(--font-headings); letter-spacing: -.025em; }
+.home-page .about-showcase-cards p { max-width: 38ch; margin: 0; color: #27334c; font: 400 clamp(.95rem, 1.2vw, 1.1rem)/1.55 var(--font-body); }
 @media (max-width: 760px) {
- .about-page .about-showcase { min-height: 100svh; padding: calc(var(--header-height) + 2.5rem) 1.25rem 2.5rem; }
- .about-page .about-showcase-image { height: 55svh; background-position: 58% center; }
- .about-page .about-showcase-heading h1 { font-size: clamp(2.75rem, 11vw, 4rem); }
- .about-page .about-showcase-cards { grid-template-columns: 1fr; gap: .85rem; }
- .about-page .about-showcase-cards article { min-height: 0; padding: 1.35rem 1.5rem 1.65rem; border-radius: 1.1rem; }
- .about-page .about-showcase-cards h2 { margin: .75rem 0 .5rem; }
+ .home-page .about-showcase { min-height: 100svh; padding: calc(var(--header-height) + 2.5rem) 1.25rem 2.5rem; }
+ .home-page .about-showcase-image { height: 55svh; background-position: 58% center; }
+ .home-page .about-showcase-heading h2 { font-size: clamp(2.75rem, 11vw, 4rem); }
+ .home-page .about-showcase-cards { grid-template-columns: 1fr; gap: .85rem; }
+ .home-page .about-showcase-cards article { min-height: 0; padding: 1.35rem 1.5rem 1.65rem; border-radius: 1.1rem; }
+ .home-page .about-showcase-cards h3 { margin: .75rem 0 .5rem; }
 }
