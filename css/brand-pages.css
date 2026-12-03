@@ -310,6 +310,26 @@ body #cappeyHeader.scrolled { border-bottom: 0 !important; box-shadow: none !imp
 .av-product-image { min-height: 100%; overflow: hidden; background: #D6D5D3; }
 .av-product-image img { display: block; width: 100%; height: 100%; min-height: inherit; object-fit: cover; }
 
+/* Fourth showcase item: Cappey AV and Jas Connect elevator solutions. */
+.av-elevator-product-card { grid-template-columns: minmax(18rem,.85fr) minmax(0,1.75fr); gap: clamp(.65rem,1.3vw,1.25rem); padding: clamp(.65rem,1.3vw,1.25rem); border-radius: 1.5rem; }
+.av-elevator-intro { padding: clamp(1rem,2.5vw,2.6rem); }
+.av-elevator-intro h3 { max-width: 9ch; font-size: clamp(2.1rem,4.1vw,4.15rem); }
+.av-elevator-intro p { max-width: 34ch; font: 400 clamp(1rem,1.35vw,1.25rem)/1.45 var(--font-headings); }
+.av-elevator-intro .av-product-index { color: #2547A0; }
+.av-elevator-intro .av-product-brands { gap: .6rem; }
+.av-elevator-intro .av-product-brands a { padding: .4rem .75rem; border: 1px solid rgba(33,32,32,.22); border-radius: .4rem; color: #2547A0; font: 500 .85rem/1.2 var(--font-headings); text-decoration: none; }
+.av-elevator-intro .av-product-brands a:hover, .av-elevator-intro .av-product-brands a:focus-visible { background: #2547A0; color: #fff; }
+.elevator-types-grid { display: grid; min-width: 0; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; }
+.elevator-type-card { display: grid; min-width: 0; grid-template-rows: minmax(0,1fr) auto; overflow: hidden; border-radius: .75rem; background: #F4F3F1; color: #212020; }
+.elevator-type-card > img { display: block; width: 100%; height: 100%; min-height: 14rem; object-fit: cover; }
+.elevator-type-card > div { padding: clamp(.75rem,1.25vw,1.25rem); }
+.elevator-type-heading { display: flex; align-items: center; gap: .7rem; padding-bottom: .65rem; border-bottom: 1px solid rgba(33,32,32,.2); }
+.elevator-type-heading h4 { margin: 0; color: #212020; font: 500 clamp(.84rem,1.05vw,1rem)/1.12 var(--font-headings); overflow-wrap: anywhere; }
+.elevator-type-icon { display: grid; width: 2.7rem; height: 2.7rem; flex: 0 0 2.7rem; place-items: center; border: 2px solid #2547A0; border-radius: 50%; color: #2547A0; font: 400 1.65rem/1 Arial,sans-serif; }
+.elevator-home-icon { font-size: 2rem; }
+.elevator-glass-icon { font-size: 1.35rem; }
+.elevator-type-card p { margin: .7rem 0 0; color: #555; font-size: clamp(.75rem,.95vw,.88rem); line-height: 1.4; }
+
 /* Elevator catalog cards use a controlled sticky stack on desktop. */
 .elevators-page .elevators-catalog-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
 .elevators-page .lift-card {
@@ -340,6 +360,13 @@ body #cappeyHeader.scrolled { border-bottom: 0 !important; box-shadow: none !imp
   .elevators-page .lift-card-content { padding: clamp(1rem,2.5vw,1.75rem); }
 }
 
+@media (min-width: 761px) and (max-width: 1000px) {
+  .elevator-type-card > div { padding: .7rem; }
+  .elevator-type-heading { gap: .45rem; }
+  .elevator-type-icon { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; font-size: 1.3rem; }
+  .elevator-type-heading h4 { font-size: .86rem; }
+  .elevator-type-card p { font-size: .74rem; }
+}
 @media (max-width: 760px) {
   .product-showcase-heading { display: block; }
   .product-showcase-heading .section-subtitle { margin-top: 1rem; }
@@ -347,6 +374,18 @@ body #cappeyHeader.scrolled { border-bottom: 0 !important; box-shadow: none !imp
   .av-product-card { position: relative; top: auto; min-height: 0; grid-template-columns: 1fr; margin-bottom: 1rem; transform: none !important; }
   .av-product-image { grid-row: 1; height: clamp(14rem,60vw,24rem); }
   .av-product-copy { padding: 1.5rem; }
+  .av-elevator-product-card { grid-template-columns: minmax(0,1fr); gap: .25rem; padding: .75rem; }
+  .av-elevator-intro { grid-row: 1; padding: 1.25rem; }
+  .av-elevator-intro h3 { max-width: none; font-size: clamp(2.25rem,9vw,3.4rem); }
+  .av-elevator-intro p { max-width: 42ch; }
+  .elevator-types-grid { grid-template-columns: 1fr; gap: .8rem; }
+  .elevator-type-card { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); grid-template-rows: minmax(10rem,auto); }
+  .elevator-type-card > img { min-height: 10rem; height: 100%; }
+  .elevator-type-card > div { display: flex; flex-direction: column; justify-content: center; padding: .8rem; }
+  .elevator-type-heading { gap: .5rem; }
+  .elevator-type-icon { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; font-size: 1.3rem; }
+  .elevator-type-heading h4 { font-size: .95rem; }
+  .elevator-type-card p { font-size: .78rem; }
   .elevators-page .elevators-catalog-grid { grid-template-columns: 1fr; gap: 1rem; }
   .elevators-page .lift-card { grid-template-columns: minmax(0,1fr); }
   .elevators-page .lift-card-media img { max-height: clamp(14rem,62vw,21rem); }
@@ -392,4 +431,51 @@ body #cappeyHeader.scrolled { border-bottom: 0 !important; box-shadow: none !imp
   .elevators-page #liftTypes .lift-card-media { grid-column: 1; grid-row: 1; min-height: clamp(14rem, 62vw, 21rem); }
   .elevators-page #liftTypes .lift-card-media img { position: absolute; }
   .elevators-page #liftTypes .lift-card-content { grid-column: 1; grid-row: 2; }
+}
+/* Cappey home hero automatic slideshow */
+.home-page .home-hero-slideshow,
+.home-page .home-hero-slides { position: absolute; inset: 0; }
+.home-page .home-hero-slideshow { overflow: hidden; }
+.home-page .home-hero-slides .story-photo { opacity: 0; transition: opacity 900ms ease; }
+.home-page .home-hero-slides .story-photo.is-active { opacity: 1; }
+.home-page .home-hero-slides .story-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; }
+@media (prefers-reduced-motion: reduce) { .home-page .home-hero-slides .story-photo { transition: none; } }
+
+/* Added partner wordmarks and Jas Connect logo */
+.represented-brand-logo.brand-logo-fbt,
+.represented-brand-logo.brand-logo-brahler,
+.represented-brand-logo.brand-logo-xilica,
+.represented-brand-logo.brand-logo-jap,
+.represented-brand-logo.brand-logo-panasonic,
+.represented-brand-logo.brand-logo-jas { justify-content: center; }
+.represented-brand-logo.brand-logo-fbt img { width: auto; max-width: 100%; height: 5rem; object-fit: contain; }
+.represented-brand-logo.brand-logo-brahler img,
+.represented-brand-logo.brand-logo-xilica img,
+.represented-brand-logo.brand-logo-jap img,
+.represented-brand-logo.brand-logo-panasonic img { display: block; width: 100%; max-width: 12rem; max-height: 4.5rem; object-fit: contain; }
+.represented-brand-logo.brand-logo-jas img { display: block; max-width: 100%; width: 9rem; max-height: 4.5rem; object-fit: contain; }
+
+/* About page layout based on the supplied reference */
+.about-page .about-showcase { position: relative; display: flex; min-height: 100svh; align-items: center; overflow: hidden; padding: calc(var(--header-height) + clamp(2.5rem, 7vw, 6rem)) clamp(1.25rem, 4vw, 4rem) clamp(3rem, 7vw, 6rem); background: #f3f6ff; }
+.about-page .about-showcase-image { position: absolute; inset: 0 0 auto; height: min(62svh, 740px); background: linear-gradient(90deg, rgba(246,248,255,.98) 0%, rgba(246,248,255,.94) 40%, rgba(246,248,255,.48) 68%, rgba(246,248,255,.04) 100%), linear-gradient(0deg, #f3f6ff 0%, rgba(243,246,255,0) 55%), url('../assets/images/supplied/cappey-auditorium.jpg') center 44% / cover no-repeat; }
+.about-page .about-showcase-content { position: relative; z-index: 1; width: min(100%, 1500px); margin: 0 auto; }
+.about-page .about-showcase-heading { max-width: 900px; margin: 0 0 clamp(2rem, 4vw, 3.5rem); }
+.about-page .about-showcase-heading .section-tag { margin: 0 0 1rem; color: #8e1118; }
+.about-page .about-showcase-heading h1 { margin: 0 0 1.25rem; color: #101d3b; font: 700 clamp(3rem, 6.2vw, 6rem)/.99 var(--font-headings); letter-spacing: -.04em; }
+.about-page .about-showcase-heading h1 em { color: #bd1720; font-style: normal; }
+.about-page .about-showcase-lede { max-width: 58rem; margin: 0; color: #17223c; font: 400 clamp(1.05rem, 1.7vw, 1.45rem)/1.45 var(--font-body); }
+.about-page .about-showcase-rule { display: block; width: 7.25rem; height: .25rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); border-radius: 99px; background: #bf1720; }
+.about-page .about-showcase-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+.about-page .about-showcase-cards article { position: relative; min-height: 17rem; padding: clamp(1.5rem, 2.5vw, 2.5rem); border: 1px solid rgba(24,40,76,.08); border-radius: 1.5rem; background: rgba(255,255,255,.88); box-shadow: 0 1rem 2.8rem rgba(25,45,90,.12); }
+.about-page .about-showcase-cards article::after { position: absolute; bottom: 0; left: 1rem; width: 8rem; height: .4rem; border-radius: 99px 99px 0 0; background: #bf1720; content: ''; }
+.about-page .about-card-index { color: #8592b0; font: 700 1.5rem/1 var(--font-body); }
+.about-page .about-showcase-cards h2 { margin: 1rem 0 .75rem; color: #101d3b; font: 700 clamp(1.55rem, 2.4vw, 2.35rem)/1.08 var(--font-headings); letter-spacing: -.025em; }
+.about-page .about-showcase-cards p { max-width: 38ch; margin: 0; color: #27334c; font: 400 clamp(.95rem, 1.2vw, 1.1rem)/1.55 var(--font-body); }
+@media (max-width: 760px) {
+ .about-page .about-showcase { min-height: 100svh; padding: calc(var(--header-height) + 2.5rem) 1.25rem 2.5rem; }
+ .about-page .about-showcase-image { height: 55svh; background-position: 58% center; }
+ .about-page .about-showcase-heading h1 { font-size: clamp(2.75rem, 11vw, 4rem); }
+ .about-page .about-showcase-cards { grid-template-columns: 1fr; gap: .85rem; }
+ .about-page .about-showcase-cards article { min-height: 0; padding: 1.35rem 1.5rem 1.65rem; border-radius: 1.1rem; }
+ .about-page .about-showcase-cards h2 { margin: .75rem 0 .5rem; }
 }
