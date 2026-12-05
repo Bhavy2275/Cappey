@@ -178,6 +178,9 @@
 .home-page #companyAccreditations .card p,
 .home-page #companyAccreditations .card div[style*="border-top"] { color: #555 !important; }
 .home-page #companyAccreditations .card span[style*="color: var(--copper-light)"] { color: #2547A0 !important; }
+.home-page #companyAccreditations .card { padding: 1rem !important; }
+.home-page #companyAccreditations .card > div:first-child { display: flex; min-height: 7.5rem; align-items: center; justify-content: center; margin-bottom: .85rem !important; background: #F8F8F7 !important; }
+.home-page #companyAccreditations .card > div:first-child img { display: block; width: 100% !important; height: 6.5rem !important; object-fit: contain; opacity: .78; filter: saturate(.8); }
 
 .home-page #founders .founders-section,
 .home-page #founders .founders-intro { color: #212020; }
@@ -187,6 +190,19 @@
 .home-page #contactLocation { background: #F4F3F1; }
 .home-page .contact-split-grid { grid-template-columns: minmax(0,1fr); }
 .home-page .contact-copy { width: 100%; max-width: 58rem; margin-inline: auto; }
+.contact-details-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem 2rem; margin: 1.5rem 0; }
+.contact-office h2,
+.contact-direct h2 { margin: 0 0 .45rem; color: #212020; font: 600 .82rem/1.3 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+.contact-office address,
+.contact-direct a { color: #555; font-size: .95rem; font-style: normal; line-height: 1.6; }
+.contact-direct a { display: block; width: fit-content; }
+.home-page .contact-phone-list { flex-wrap: wrap; }
+.elevators-page .contact-details-section { background: #F4F3F1; color: #212020; }
+.elevators-page .contact-details-section .section-title { color: #212020; }
+.elevators-page .contact-details-section .contact-office h2,
+.elevators-page .contact-details-section .contact-direct h2 { color: #212020; }
+.elevators-page .contact-details-section .contact-office address,
+.elevators-page .contact-details-section .contact-direct a { color: #555; }
 
 .elevators-page .nav-wrapper .nav-link-external { color: #2547A0; }
 .elevators-page .jas-story-track:not(.story-animated) .story-stage {
@@ -256,6 +272,7 @@
   .represented-brands-heading .section-subtitle { margin-top: 1rem; }
   .represented-brand-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .represented-brand-grid article { min-height: 145px; padding: 1rem; }
+  .contact-details-grid { grid-template-columns: 1fr; gap: 1rem; }
   .home-page #marketSectors .market-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .home-page #companyAccreditations .container > div[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
 }
@@ -456,6 +473,28 @@ body #cappeyHeader.scrolled { border-bottom: 0 !important; box-shadow: none !imp
 .represented-brand-logo.brand-logo-jap img,
 .represented-brand-logo.brand-logo-panasonic img { display: block; width: 100%; max-width: 12rem; max-height: 4.5rem; object-fit: contain; }
 .represented-brand-logo.brand-logo-jas img { display: block; max-width: 100%; width: 9rem; max-height: 4.5rem; object-fit: contain; }
+
+/* Supplied partner logo artwork */
+.represented-brand-logo.brand-logo-supplied { justify-content: center; overflow: hidden; }
+.represented-brand-logo.brand-logo-supplied img { display: block; width: 100%; max-width: 100%; height: 5rem; object-fit: contain; }
+.represented-brand-logo-audio-technica img,
+.represented-brand-logo-symetrix img,
+.represented-brand-logo-behringer img { background: #fff; }
+.represented-brand-logo-genelec img,
+.represented-brand-logo-turbosound img,
+.represented-brand-logo-purelink img { background: #fff; }
+.represented-brand-logo-pequod-acoustics img,
+.represented-brand-logo-pioneer-dj img { background: #111; }
+.represented-brand-logo-maxtell img { background: #25222c; }
+.represented-brand-logo-lithe-audio img { background: #2d3341; }
+
+/* Supplied market segment images */
+.home-page #marketSectors .market-card-media { height: clamp(10rem, 17vw, 15rem); margin: 0 0 1.1rem; overflow: hidden; }
+.home-page #marketSectors .market-card-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-page #marketSectors .market-card .market-icon-box { flex: 0 0 52px; }
+@media (max-width: 480px) {
+  .home-page #marketSectors .market-card-media { height: 13rem; }
+}
 
 /* About showcase on the home page */
 .home-page .about-showcase { position: relative; display: flex; min-height: 100svh; align-items: center; overflow: hidden; scroll-margin-top: var(--header-height); padding: calc(var(--header-height) + clamp(2.5rem, 7vw, 6rem)) clamp(1.25rem, 4vw, 4rem) clamp(3rem, 7vw, 6rem); background: #f3f6ff; }
