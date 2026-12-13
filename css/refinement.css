@@ -190,29 +190,28 @@ p { color: var(--text-muted); }
 .modal-card { background: #FFFFFF; border-color: var(--border-subtle); box-shadow: 0 20px 55px rgba(33, 32, 32, .2); }
 .toast-notice { background: #FFFFFF; color: var(--text-main); border-color: var(--border-subtle); box-shadow: 0 8px 25px rgba(33,32,32,.15); }
 
-/* Founders page */
-.founders-intro { padding: calc(var(--header-height) + 5rem) 0 4rem; background: #DEDEDE; }
-.founders-intro-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr); align-items: end; gap: 3rem; }
-.founders-intro h1 { max-width: 760px; margin-bottom: 1.15rem; font-size: clamp(3rem, 6vw, 5.25rem); line-height: 1; }
-.founders-intro p { max-width: 620px; font-size: 1.08rem; line-height: 1.75; }
-.founders-note { padding: 1.4rem 1.5rem; border-left: 2px solid var(--copper-primary); color: var(--text-muted); line-height: 1.65; }
-.founders-section { padding: 5rem 0 6rem; }
-.founder-placeholder {
+/* Founders */
+.founders-intro { padding: calc(var(--header-height) + 3rem) 0 5rem; }
+.founders-intro-grid {
   display: grid;
-  grid-template-columns: 0.7fr 1.3fr;
-  min-height: 280px;
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  grid-template-columns: 1.35fr 1fr 1fr;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 4rem);
 }
-.founder-placeholder-mark { display: flex; align-items: center; padding: 2rem; background: #DEDEDE; color: var(--copper-dark); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.founder-placeholder-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(2rem, 5vw, 4.5rem); }
-.founder-placeholder-copy h2 { margin-bottom: .9rem; font-family: var(--font-headings); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 400; }
-.founder-placeholder-copy p { max-width: 560px; line-height: 1.75; }
-.founders-contact { margin-top: 2.5rem; }
-.founders-page .footer-grid { grid-template-columns: 2fr 1fr 1.5fr; }
-
-@media (max-width: 1024px) {
-  .founders-page .footer-grid { grid-template-columns: 1fr 1fr; }
+.founders-copy .section-tag { color: #8e1118; margin-bottom: 1rem; }
+.founders-copy h2 { max-width: 13ch; margin-bottom: 1.25rem; font-size: clamp(2.5rem, 4.2vw, 5rem); line-height: 1.05; letter-spacing: -.035em; }
+.founders-copy p:last-child { max-width: 48ch; font-size: 1.05rem; line-height: 1.65; color: #535353; }
+.founder-card { margin: 0; }
+.founder-card img { display: block; width: 100%; aspect-ratio: 6 / 7; object-fit: cover; object-position: center 5%; }
+.founder-card figcaption { margin-top: 1rem; font-size: clamp(1.25rem, 2vw, 2rem); line-height: 1.2; }
+.founder-card span { display: block; margin-top: .4rem; font-size: .95rem; color: #606060; }
+@media (max-width: 960px) {
+  .founders-intro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .founders-copy { grid-column: 1 / -1; }
+  .founders-copy h2, .founders-copy p:last-child { max-width: none; }
+}
+@media (max-width: 480px) {
+  .founders-intro-grid { grid-template-columns: 1fr; gap: 2rem; }
 }
 
 @media (max-width: 768px) {
@@ -221,11 +220,7 @@ p { color: var(--text-muted); }
   .hero-content { margin-bottom: 2rem; }
   .dual-card-media { height: 190px; }
   .founders-intro { padding: calc(var(--header-height) + 3rem) 0 2.5rem; }
-  .founders-intro-grid, .founder-placeholder { grid-template-columns: 1fr; gap: 1.5rem; }
-  .founders-note { margin-top: .5rem; }
-  .founder-placeholder-mark { min-height: 150px; }
-  .founder-placeholder-copy { padding: 2rem 0; }
-  .founders-page .footer-grid { grid-template-columns: 1fr; }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -309,8 +304,6 @@ body { line-height: 1.65; }
 .nav-link { font-size: .82rem; letter-spacing: .01em; }
 .cappey-footer { padding-top: 3.5rem; }
 
-.founder-placeholder { border-color: var(--editorial-rule); }
-.founder-placeholder-mark { background: #eae7df; }
 
 /* Scrollytelling homepage, using Cappey's elevator and AV photography. */
 .story-track { position: relative; height: 270vh; background: #fbfaf7; }
@@ -485,25 +478,6 @@ body.elevators-page { --detail-hero-image: url("../assets/images/supplied/elevat
 body.av-page { --detail-hero-image: url("../assets/images/supplied/audiovisual/av-03.jpg"); }
 body.contact-page { --detail-hero-image: url("../assets/images/supplied/audiovisual/av-06.jpg"); }
 
-/* Give the founders placeholder a considered layout while profile details are pending. */
-.founders-intro { position: relative; overflow: hidden; }
-.founders-intro::after {
-  position: absolute;
-  top: 22%;
-  right: max(8vw, calc((100vw - var(--container-max)) / 2));
-  width: min(28vw, 360px);
-  height: 58%;
-  content: "";
-  border-right: 1px solid rgba(168, 98, 66, .35);
-  border-bottom: 1px solid rgba(168, 98, 66, .35);
-  background: linear-gradient(90deg, transparent 49.8%, rgba(168,98,66,.14) 50%, transparent 50.2%), linear-gradient(0deg, transparent 49.8%, rgba(168,98,66,.14) 50%, transparent 50.2%);
-  pointer-events: none;
-}
-.founders-intro-grid { position: relative; z-index: 1; }
-.founders-intro h1 { max-width: 12ch; }
-.founder-placeholder { background: #FFFFFF; }
-.founder-placeholder-mark { min-height: 300px; font-size: .68rem; letter-spacing: .14em; }
-.founder-placeholder-copy p:last-child { max-width: 48ch; }
 
 /* Page-specific layout polish for the editorial and enquiry sections. */
 .about-page #aboutStory .container > div[style*="grid-template-columns"] {
@@ -623,8 +597,6 @@ body.contact-page { --detail-hero-image: url("../assets/images/supplied/audiovis
   .contact-page #contactLayout .container > div[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
   .about-page #missionVision .container > div[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
   .contact-page .configurator-wrapper { position: static; }
-  .founders-intro::after { top: auto; right: 1.5rem; bottom: 1rem; width: 36vw; height: 28%; }
-  .founder-placeholder-mark { min-height: 150px; }
 }
 
 @media (max-width: 420px) {
@@ -915,7 +887,6 @@ input[type="radio"] { width: 1.1rem; height: 1.1rem; }
   .home-page .story-copy.motion-hero-enter > * { animation: none; }
   .motion-reveal { opacity: 1; transform: none; transition: none; }
   .dual-card img,
-  .founder-placeholder img,
   .hero-wrapper img,
   .section-pad img,
   .story-photo img { transition: none; }
